@@ -17,3 +17,6 @@ vim.g.lazyvim_prettier_needs_config = true
 
 vim.o.exrc = true -- load .nvim.lua from project root
 vim.o.secure = true -- sandbox it (no shell/write commands)
+
+vim.o.cmdheight = 0
+vim.o.laststatus = 3
