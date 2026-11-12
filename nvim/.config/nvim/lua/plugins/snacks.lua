@@ -13,6 +13,138 @@ local ignoreList = {
   "storybook-static",
 }
 
+local it = [[
+╻╺┳╸
+┃ ┃ 
+╹ ╹ 
+]]
+
+local works = [[
+██╗    ██╗ ██████╗ ██████╗ ██╗  ██╗███████╗
+██║    ██║██╔═══██╗██╔══██╗██║ ██╔╝██╔════╝
+██║ █╗ ██║██║   ██║██████╔╝█████╔╝ ███████╗
+██║███╗██║██║   ██║██╔══██╗██╔═██╗ ╚════██║
+╚███╔███╔╝╚██████╔╝██║  ██║██║  ██╗███████║
+ ╚══╝╚══╝  ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝╚══════╝
+]]
+
+local onmy = [[
+┏━┓┏┓╻ ┏┳┓╻ ╻
+┃ ┃┃┗┫ ┃┃┃┗┳┛
+┗━┛╹ ╹ ╹ ╹ ╹ 
+]]
+
+local machine = [[
+███╗   ███╗ █████╗  ██████╗██╗  ██╗██╗███╗   ██╗███████╗ 
+████╗ ████║██╔══██╗██╔════╝██║  ██║██║████╗  ██║██╔════╝ 
+██╔████╔██║███████║██║     ███████║██║██╔██╗ ██║█████╗   
+██║╚██╔╝██║██╔══██║██║     ██╔══██║██║██║╚██╗██║██╔══╝   
+██║ ╚═╝ ██║██║  ██║╚██████╗██║  ██║██║██║ ╚████║███████╗ 
+╚═╝     ╚═╝╚═╝  ╚═╝ ╚═════╝╚═╝  ╚═╝╚═╝╚═╝  ╚═══╝╚══════╝ 
+]]
+
+local P = {
+  blue = "#82aaff",
+  cyan = "#86e1fc",
+  purple = "#c099ff",
+  green = "#c3e88d",
+  teal = "#4fd6be",
+  orange = "#ff966c",
+  yellow = "#ffc777",
+  red = "#ff757f",
+  dim = "#636da6",
+}
+
+local function rgb(h)
+  return tonumber(h:sub(2, 3), 16), tonumber(h:sub(4, 5), 16), tonumber(h:sub(6, 7), 16)
+end
+
+local function lerp(a, b, t)
+  local ar, ag, ab = rgb(a)
+  local br, bg, bb = rgb(b)
+  return string.format("#%02x%02x%02x", ar + (br - ar) * t + 0.5, ag + (bg - ag) * t + 0.5, ab + (bb - ab) * t + 0.5)
+end
+
+local function gradient(stops, t)
+  t = math.max(0, math.min(1, t))
+  local seg = t * (#stops - 1)
+  local i = math.min(math.floor(seg), #stops - 2)
+  return lerp(stops[i + 1], stops[i + 2], seg - i)
+end
+
+local used = {}
+
+local function hl(fg, opts)
+  opts = opts or {}
+  local name = "DashExp_" .. fg:sub(2) .. (opts.bold and "_b" or "") .. (opts.italic and "_i" or "")
+  used[name] = vim.tbl_extend("force", { fg = fg }, opts)
+  vim.api.nvim_set_hl(0, name, used[name])
+  return name
+end
+
+vim.api.nvim_create_autocmd("ColorScheme", {
+  callback = function()
+    for name, def in pairs(used) do
+      vim.api.nvim_set_hl(0, name, def)
+    end
+  end,
+})
+
+local function paint(art, f)
+  local rows = vim.split(art, "\n", { plain = true })
+  while rows[#rows] == "" do
+    table.remove(rows)
+  end
+  local width = 0
+  for _, line in ipairs(rows) do
+    width = math.max(width, vim.fn.strchars(line))
+  end
+  local items = {}
+  for r, line in ipairs(rows) do
+    local cur, buf = nil, ""
+    for c, ch in ipairs(vim.fn.split(line, "\\zs")) do
+      local group = f(c - 1, r - 1, ch, width, #rows)
+      if group ~= cur and buf ~= "" then
+        items[#items + 1] = { buf, hl = cur }
+        buf = ""
+      end
+      cur = group
+      buf = buf .. ch
+    end
+    if buf ~= "" then
+      items[#items + 1] = { buf, hl = cur }
+    end
+    if r < #rows then
+      items[#items + 1] = { "\n" }
+    end
+  end
+  return items
+end
+
+local function frac(v, max)
+  return v / math.max(max - 1, 1)
+end
+
+local function two_tone(c, r, ch, w, h)
+  if ch == "█" then
+    return hl(gradient({ P.yellow, P.orange }, frac(r, h)), { bold = true })
+  end
+  return hl(gradient({ P.purple, P.blue }, frac(r, h)))
+end
+
+local function solid()
+  return hl(P.green)
+end
+
+local sections = {
+  { text = paint(it, solid), align = "center", padding = 1 },
+  { text = paint(works, two_tone), align = "center", padding = 1 },
+  { text = paint(onmy, solid), align = "center", padding = 1 },
+  { text = paint(machine, two_tone), align = "center", padding = 1 },
+  { section = "keys", gap = 1, padding = 16 },
+  { section = "startup" },
+}
+
 return {
   {
     "folke/snacks.nvim",
@@ -26,31 +158,7 @@ return {
         },
       },
       dashboard = {
-        preset = {
-          header = [[
-╻╺┳╸
-┃ ┃ 
-╹ ╹ 
-
-██╗    ██╗ ██████╗ ██████╗ ██╗  ██╗███████╗
-██║    ██║██╔═══██╗██╔══██╗██║ ██╔╝██╔════╝
-██║ █╗ ██║██║   ██║██████╔╝█████╔╝ ███████╗
-██║███╗██║██║   ██║██╔══██╗██╔═██╗ ╚════██║
-╚███╔███╔╝╚██████╔╝██║  ██║██║  ██╗███████║
- ╚══╝╚══╝  ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝╚══════╝
-
-┏━┓┏┓╻ ┏┳┓╻ ╻
-┃ ┃┃┗┫ ┃┃┃┗┳┛
-┗━┛╹ ╹ ╹ ╹ ╹ 
-
-███╗   ███╗ █████╗  ██████╗██╗  ██╗██╗███╗   ██╗███████╗ 
-████╗ ████║██╔══██╗██╔════╝██║  ██║██║████╗  ██║██╔════╝ 
-██╔████╔██║███████║██║     ███████║██║██╔██╗ ██║█████╗   
-██║╚██╔╝██║██╔══██║██║     ██╔══██║██║██║╚██╗██║██╔══╝   
-██║ ╚═╝ ██║██║  ██║╚██████╗██║  ██║██║██║ ╚████║███████╗ 
-╚═╝     ╚═╝╚═╝  ╚═╝ ╚═════╝╚═╝  ╚═╝╚═╝╚═╝  ╚═══╝╚══════╝ 
-]],
-        },
+        sections = sections,
       },
       picker = {
         actions = {
