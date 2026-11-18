@@ -147,6 +147,30 @@ return {
               toggle_preview = function(picker) --[[Override]]
                 picker.preview.win:toggle()
               end,
+              -- `y`: yank paths with `~` for the home directory
+              explorer_yank = function(picker) --[[Override]]
+                local files = {} ---@type string[]
+                if vim.fn.mode():find("^[vV]") then
+                  picker.list:select()
+                end
+                for _, item in ipairs(picker:selected({ fallback = true })) do
+                  table.insert(files, vim.fn.fnamemodify(Snacks.picker.util.path(item), ":~"))
+                end
+                picker.list:set_selected() -- clear selection
+                vim.fn.setreg(vim.v.register or "+", table.concat(files, "\n"), "l")
+                Snacks.notify.info("Yanked " .. #files .. " files")
+              end,
+              -- `p`: expand `~` back to the home directory before pasting
+              explorer_paste = function(picker) --[[Override]]
+                local reg = vim.v.register or "+"
+                local value = vim.fn.getreg(reg)
+                local files = vim.tbl_map(function(file)
+                  return (file:gsub("^~/", vim.env.HOME .. "/"):gsub("^~$", vim.env.HOME))
+                end, vim.split(value, "\n", { plain = true }))
+                vim.fn.setreg(reg, table.concat(files, "\n"), "l")
+                require("snacks.explorer.actions").actions.explorer_paste(picker)
+                vim.fn.setreg(reg, value, "l")
+              end,
             },
           },
           files = {
