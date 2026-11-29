@@ -10,6 +10,7 @@
 [user]
 	email = zambo@users.noreply.github.com
 	name = Henrique Zambonin
+	signingkey = key::ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBXi6PMvuQoZkbcz3ys0beOG3iJ4hEeIn2i1+HU/SYaD
 
 [credential "https://github.com"]
 	helper = 

@@ -2,6 +2,7 @@
 if status is-interactive
     set -gx EDITOR nvim
     set -gx PATH /opt/homebrew/bin $PATH
+    set -gx DOCKER_HOST 'unix:///var/folders/3n/g9fncj795lz9_k34sfr18m_h0000gn/T/podman/podman-machine-default-api.sock'
     set -gx fish_key_bindings fish_vi_key_bindings
     # https://github.com/eza-community/eza?tab=readme-ov-file
     set -gx EZA_STANDARD_OPTIONS --group-directories-first --icons --git --long --header --color=auto --hyperlink --smart-group --git-repos --no-user --modified --time-style=long-iso
@@ -228,4 +229,6 @@ export PATH="$HOME/.local/bin:$PATH"
 # gh token for npm
 set -gx NPM_TOKEN (gh auth token)
 
-rbenv init - fish | source
+if command -v rbenv >/dev/null
+    rbenv init - fish | source
+end

@@ -16,7 +16,8 @@ shell-integration = fish
 
 shell-integration = "fish"
 
-font-family = "OperatorMono Nerd Font"
+# font-family = "OperatorMono Nerd Font"
+font-family = "DepartureMono Nerd Font Mono"
 # font-family-bold = "JetBrainsMono Nerd Font Mono"
 # font-family-italic = "Operator Mono SSm Lig"
 # font-family-bold-italic = "JetBrainsMono Nerd Font Mono"
@@ -28,10 +29,10 @@ font-family = "OperatorMono Nerd Font"
 # font-family-italic = "Monaspace Radon Var"
 # font-family-bold-italic = "Monaspace Argon Var"
 
-font-style = "Light" 
-font-style-italic = "Book Italic"
-font-style-bold = "Bold"
-font-style-bold-italic = "Bold Italic"
+# font-style = "Light" 
+# font-style-italic = "Book Italic"
+# font-style-bold = "Bold"
+# font-style-bold-italic = "Bold Italic"
 
 # font-variation = slnt=-11
 
@@ -44,7 +45,7 @@ font-style-bold-italic = "Bold Italic"
 # font-variation-bold-italic = wght=800
 # font-variation-bold-italic = slnt=-11
 
-font-size = 12
+font-size = 14
 font-feature = "'calt', 'ss01', 'ss02', 'ss03', 'ss04', 'ss05', 'ss06', 'ss07', 'ss08', 'ss09', 'liga'" 
 font-thicken = true
 bold-is-bright = true
@@ -77,7 +78,7 @@ theme = "TokyoNight Moon"
 # theme = "Catppuccin Macchiato"
 window-colorspace = display-p3
 alpha-blending = native
-background-opacity = 0.5
+# background-opacity = 0.5
 background-opacity-cells = true
 background-blur = true 
 background-blur-radius = 250
@@ -99,8 +100,8 @@ cursor-click-to-move = true
 # WINDOW CONFIGURATION
 # ============================================================================
 
-window-padding-x = 16
-window-padding-y = 16
+window-padding-x = 8
+window-padding-y = 8
 window-padding-color = extend
 window-padding-balance = true
 window-decoration = true

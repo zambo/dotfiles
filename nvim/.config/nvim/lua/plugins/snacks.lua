@@ -141,7 +141,7 @@ local sections = {
   { text = paint(works, two_tone), align = "center", padding = 1 },
   { text = paint(onmy, solid), align = "center", padding = 1 },
   { text = paint(machine, two_tone), align = "center", padding = 1 },
-  { section = "keys", gap = 1, padding = 16 },
+  { section = "keys", gap = 1, padding = 1 },
   { section = "startup" },
 }
 
