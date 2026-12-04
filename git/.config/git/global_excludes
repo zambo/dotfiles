@@ -52,7 +52,6 @@ cscope.*
 # Local-only state from agent CLIs. Should never be committed by anyone.
 # .claude can be enforced when configs and hooks are shared in the project, but as a default, it should be ignored globally.
 **/.claude/
-**/.gsd/
 **/.zambo/
 **/.opencode/
 **/.aider*
