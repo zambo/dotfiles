@@ -2,7 +2,7 @@
 # export PATH="$PATH:$HOME/.docker/bin"
 # End of Docker Desktop section.
 set -x DOCKER_HOST unix://$HOME/.config/colima/default/docker.sock
-set -x DOCKER_CONFIG $HOME/.docker-act
+set -x DOCKER_CONFIG $HOME/.docker
 
 # Environment Variables
 if status is-interactive
@@ -19,7 +19,6 @@ if status is-interactive
     # Avoids spawning brew as a subprocess on every shell startup.
     # NOTE: this cache goes stale if brew itself is reinstalled/upgraded/moved. Regenerate it then.
     source ~/.cache/fish/brew_shellenv.fish
-
 
     # Initialize shell tools (only if they exist)
     if type -q atuin

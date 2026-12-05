@@ -63,6 +63,7 @@ abbr --add -g dcu "docker compose up"
 abbr --add -g dcd "docker compose down"
 abbr --add -g dcb "docker compose build"
 abbr --add -g dcl "docker compose logs"
+abbr --add -g dce "docker compose exec" # needs service name: dce web bash
 
 # Task Management (taskwarrior)
 abbr --add -g tt taskwarrior-tui # no args: opens the TUI
@@ -83,7 +84,7 @@ abbr --add -g n --set-cursor "quicknote \"%\" \"#inbox\"" # needs note title; cr
 abbr --add -g ne 'cd $NOTES_DIR; and zk edit --interactive' # no args: fzf search-or-create (Ctrl-E to create from query)
 
 # Learning Queue
-abbr --add -g lq --set-cursor "learning-queue \"%\"" # needs text; appends to Info Dump section of engineering-continuous-learning.md
+abbr --add -g lq --set-cursor "learning-queue \"%\"" # needs text; appends to Info Dump section of engineering-continuous-learning.md and pushes to ntfy LearningQueue
 
 # Safety Features
 # Move files to trash instead of deleting them (requires `brew install trash`)
@@ -113,3 +114,5 @@ abbr --add -g jims "acli jira workitem search --jql \"project = $JIRA_PROJECT AN
 
 # Create with parent (subtask)
 abbr --add -g jitp --set-cursor "acli jira workitem create --project \"$JIRA_PROJECT\" --type \"Task\" --assignee \"$JIRA_ASSIGNEE\" --parent \"%\" --summary \"\"" # needs parent issue key
+
+abbr --add -g :cp copy-path

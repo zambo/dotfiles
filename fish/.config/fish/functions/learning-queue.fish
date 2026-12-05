@@ -48,4 +48,23 @@ function learning-queue --description "Append an item to the Info Dump section o
             }
         }
     ' "$target_file" > "$target_file.tmp" && mv "$target_file.tmp" "$target_file"
+    or return 1
+
+    # Also push to the self-hosted ntfy topic (vars come from ~/.env.global via conf.d/00-env.fish).
+    # ntfy keeps messages ~12h; the local note above stays the durable log.
+    if not set -q NTFY_URL; or not set -q NTFY_APIKEY_LEARNING_QUEUE
+        echo "Warning: NTFY_URL / NTFY_APIKEY_LEARNING_QUEUE not set; saved locally only (run: loadenv ~/.env.global)"
+        return 1
+    end
+
+    curl -fsS -m 10 -o /dev/null \
+        -H "Authorization: Bearer $NTFY_APIKEY_LEARNING_QUEUE" \
+        -H "Title: Learning queue" \
+        -H "Tags: books" \
+        -d "$entry" \
+        (string trim -r -c / -- $NTFY_URL)/LearningQueue
+    or begin
+        echo "Warning: ntfy push failed; saved locally only"
+        return 1
+    end
 end
