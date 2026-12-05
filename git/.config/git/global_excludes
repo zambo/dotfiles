@@ -52,13 +52,17 @@ cscope.*
 # Local-only state from agent CLIs. Should never be committed by anyone.
 # .claude can be enforced when configs and hooks are shared in the project, but as a default, it should be ignored globally.
 **/.claude/
-**/.gsd/
 **/.zambo/
 **/.opencode/
 **/.aider*
 **/.cursor/
 # Local only scratch notes. Based on https://github.com/mattpocock/skills/blob/ed37663cc5fbef691ddfecd080dff42f7e7e350d/CONTEXT.md?plain=1#L8
 **/.scratch/
+# Git worktrees live in <repo>/.worktrees/<branch-slug> (see ~/_/hut/AGENTS.md).
+# Ignore the worktrees, keep the folder's .gitkeep and README.
+**/.worktrees/*
+!**/.worktrees/.gitkeep
+!**/.worktrees/README.md
 # https://opencode.ai/docs/tools/#ignore-patterns
 **/.ignore
 
