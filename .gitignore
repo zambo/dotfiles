@@ -146,3 +146,6 @@ lazygit/.config/lazygit/temp_lazygit.tar.gz
 opencode/.config/opencode/service.json
 acli/.config/acli/global_auth_config.yaml
 task/.config/task/sync.rc
+
+# acli: generated CLI state with account-specific values
+acli/

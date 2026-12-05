@@ -1,0 +1,5 @@
+# Known historical findings (fingerprint = commit:file:rule:line). Not live secrets.
+# Old work email in config.fish, removed in 8197a24
+15d97e9baedd7b1199a2ccbe7ce5fcf421a4dfac:fish/.config/fish/config.fish:employer-identifiers:153
+# SHA-256 integrity hash in the removed GSD file manifest
+38a8f8c75b2e7333819180126720855823b731a7:opencode/.config/opencode/gsd-file-manifest.json:generic-api-key:123
