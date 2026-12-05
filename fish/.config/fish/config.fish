@@ -1,7 +1,12 @@
 # The following lines were added by Docker Desktop to add commands to your PATH.
 # export PATH="$PATH:$HOME/.docker/bin"
 # End of Docker Desktop section.
-set -x DOCKER_HOST unix://$HOME/.config/colima/default/docker.sock
+# Docker socket: colima on the work Mac, podman machine on the home Mac
+if type -q colima
+    set -x DOCKER_HOST unix://$HOME/.config/colima/default/docker.sock
+else if type -q podman
+    set -x DOCKER_HOST unix://(string trim -r -c / -- $TMPDIR)/podman/podman-machine-default-api.sock
+end
 set -x DOCKER_CONFIG $HOME/.docker
 
 # Environment Variables
@@ -18,6 +23,10 @@ if status is-interactive
     # Cached `brew shellenv fish` output (regenerate with: brew shellenv fish > ~/.cache/fish/brew_shellenv.fish)
     # Avoids spawning brew as a subprocess on every shell startup.
     # NOTE: this cache goes stale if brew itself is reinstalled/upgraded/moved. Regenerate it then.
+    if not test -f ~/.cache/fish/brew_shellenv.fish
+        mkdir -p ~/.cache/fish
+        /opt/homebrew/bin/brew shellenv fish >~/.cache/fish/brew_shellenv.fish
+    end
     source ~/.cache/fish/brew_shellenv.fish
 
     # Initialize shell tools (only if they exist)
@@ -87,15 +96,22 @@ export PATH="$HOME/.local/bin:$PATH"
 # gh token for npm
 set -gx NPM_TOKEN (gh auth token)
 
-rbenv init - fish | source
+if type -q rbenv
+    rbenv init - fish | source
+end
 
 # Starship
 set -gx STARSHIP_CONFIG "$HOME/.config/starship/config.toml"
 starship init fish | source
 
-set -gx JAVA_HOME /opt/homebrew/opt/openjdk@17
-set -gx CPPFLAGS "-I/opt/homebrew/opt/openjdk@17/include"
+if test -d /opt/homebrew/opt/openjdk@17
+    set -gx JAVA_HOME /opt/homebrew/opt/openjdk@17
+    set -gx CPPFLAGS "-I/opt/homebrew/opt/openjdk@17/include"
+end
 set -gx ANDROID_HOME $HOME/Library/Android/sdk
 
 # OMP
 set -gx PI_CONFIG_DIR ".config/omp"
+
+# Per-machine overrides (gitignored)
+test -f $__fish_config_dir/config.local.fish; and source $__fish_config_dir/config.local.fish
