@@ -38,6 +38,7 @@ automatically-unhide-macos-hidden-apps = true
 on-window-detected = [
   # Matches PiP windows regardless of browser (Chrome, Zen, etc.)
   { if = 'test %{window-title} ~= Picture-in-Picture', run = 'layout floating' },
+  { if = 'test %{window-title} ~= mpv', run = 'layout floating' },
   { if = 'test %{app-bundle-id} = com.apple.calendar', run = [
     'workspace 1',
     'move-workspace-to-monitor main',
